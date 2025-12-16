@@ -10,6 +10,10 @@ RUN npm ci
 
 COPY . .
 
+ENV DATABASE_URL="dummy"
+RUN npx prisma generate
+RUN npm run build
+
 
 # Stage 2: Production
 FROM node:20-alpine
@@ -33,4 +37,4 @@ HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
 EXPOSE 3000
 
 
-CMD ["node", "server.js"]
+CMD ["node", "dist/server.js"]
